@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Test - Eira</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: monospace;
+      background: #f5f1e8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 { color: #8b7355; margin-bottom: 20px; }
+    h2 { color: #a89080; margin-top: 20px; margin-bottom: 10px; font-size: 16px; }
+    .test { margin: 10px 0; padding: 10px; background: #f9f9f9; border-left: 3px solid #ddd; }
+    .pass { border-left-color: #28a745; color: #28a745; }
+    .fail { border-left-color: #dc3545; color: #dc3545; }
+    .info { border-left-color: #17a2b8; color: #17a2b8; }
+    button {
+      background: #c4b59a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #b5a686; }
+    #output {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Login Diagnostic Tool</h1>
+    
+    <h2>Browser Environment Check</h2>
+    <div id="checks"></div>
+
+    <h2>Test Login API</h2>
+    <button onclick="testLoginAPI()">Test Login (admin/password123)</button>
+    <div id="output"></div>
+
+    <h2>Test localStorage</h2>
+    <button onclick="testStorage()">Test localStorage</button>
+
+    <h2>Test Fetch API</h2>
+    <button onclick="testFetch()">Test Fetch</button>
+  </div>
+
+  <script>
+    const log = (msg, type = 'info') => {
+      const output = document.getElementById('output');
+      const line = document.createElement('div');
+      line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      line.style.color = type === 'pass' ? '#28a745' : type === 'fail' ? '#dc3545' : '#333';
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    };
+
+    // Check environment
+    window.addEventListener('DOMContentLoaded', () => {
+      const checks = document.getElementById('checks');
+      const checks_list = [
+        { name: 'JavaScript Enabled', pass: true },
+        { name: 'localStorage Available', pass: typeof localStorage !== 'undefined' },
+        { name: 'Fetch API Available', pass: typeof fetch !== 'undefined' },
+        { name: 'JSON Support', pass: typeof JSON !== 'undefined' },
+        { name: 'Document Object', pass: typeof document !== 'undefined' }
+      ];
+
+      checks_list.forEach(check => {
+        const div = document.createElement('div');
+        div.className = `test ${check.pass ? 'pass' : 'fail'}`;
+        div.textContent = `${check.pass ? '✓' : '✗'} ${check.name}`;
+        checks.appendChild(div);
+      });
+    });
+
+    async function testLoginAPI() {
+      const output = document.getElementById('output');
+      output.innerHTML = '';
+      log('Starting login test...');
+      
+      try {
+        log('Sending request to /api/login');
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'admin', password: 'password123' })
+        });
+
+        log(`Response status: ${response.status} ${response.statusText}`);
+        log(`Response headers: Content-Type = ${response.headers.get('Content-Type')}`);
+
+        const data = await response.json();
+        log(`Response body: ${JSON.stringify(data)}`);
+
+        if (response.ok && data.token) {
+          log(`✓ Login successful! Token: ${data.token.substring(0, 20)}...`, 'pass');
+          log(`Token length: ${data.token.length} characters`, 'info');
+        } else {
+          log(`✗ Login failed: ${data.message || 'Unknown error'}`, 'fail');
+        }
+      } catch (err) {
+        log(`✗ Fetch error: ${err.message}`, 'fail');
+        log(`Error type: ${err.name}`, 'fail');
+        log(`Stack: ${err.stack}`, 'fail');
+      }
+    }
+
+    function testStorage() {
+      const output = document.getElementById('output');
+      output.innerHTML = '';
+      try {
+        localStorage.setItem('test', 'value');
+        const val = localStorage.getItem('test');
+        if (val === 'value') {
+          log('✓ localStorage working correctly', 'pass');
+        } else {
+          log('✗ localStorage test failed', 'fail');
+        }
+        localStorage.removeItem('test');
+      } catch (err) {
+        log(`✗ localStorage error: ${err.message}`, 'fail');
+      }
+    }
+
+    async function testFetch() {
+      const output = document.getElementById('output');
+      output.innerHTML = '';
+      try {
+        log('Testing fetch to /login.html');
+        const response = await fetch('/login.html');
+        log(`Status: ${response.status}`, 'info');
+        const text = await response.text();
+        log(`Downloaded ${text.length} bytes`, 'info');
+        if (text.includes('loginForm')) {
+          log('✓ Login form HTML found', 'pass');
+        } else {
+          log('✗ Login form HTML not found', 'fail');
+        }
+      } catch (err) {
+        log(`✗ Error: ${err.message}`, 'fail');
+      }
+    }
+  </script>
+</body>
+</html>

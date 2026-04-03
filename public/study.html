@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Study Planner — Eira</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand">Eira Goals Coach</h1>
+        <nav style="display: flex; align-items: center; width: 100%;"><style>.nav-logout { margin-left: auto; } .nav-logout button { background: #c4b59a; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; } .nav-logout button:hover { background: #b5a686; }</style>
+          <a href="/">Home</a>
+          <a href="/goals.html">Goals</a>
+          <a href="/train.html">Training</a>
+          <a href="/calendar.html">Calendar</a>
+          <a href="/study.html">Study</a>
+          <a href="/settings.html">Settings</a>
+        <div class="nav-logout"><button onclick="logout()">Logout</button></div></nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2>Study Planner</h2>
+      <form id="sessionForm">
+        <input id="title" placeholder="Session title" required />
+        <input id="date" type="datetime-local" required />
+        <input id="duration" type="number" placeholder="Duration (minutes)" />
+        <textarea id="notes" placeholder="Notes (optional)"></textarea>
+        <button type="submit">Add Session</button>
+      </form>
+
+      <section id="sessions"></section>
+    </main>
+
+    <script src="/app.js"></script>
+    <script src="/study.js"></script>
+  </body>
+</html>
+

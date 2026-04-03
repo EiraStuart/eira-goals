@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Settings — Eira</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand">Eira Goals Coach</h1>
+        <nav style="display: flex; align-items: center; width: 100%;"><style>.nav-logout { margin-left: auto; } .nav-logout button { background: #c4b59a; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; } .nav-logout button:hover { background: #b5a686; }</style>
+          <a href="/">Home</a>
+          <a href="/goals.html">Goals</a>
+          <a href="/train.html">Training</a>
+          <a href="/calendar.html">Calendar</a>
+          <a href="/study.html">Study</a>
+          <a href="/settings.html">Settings</a>
+        <div class="nav-logout"><button onclick="logout()">Logout</button></div></nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2>Settings</h2>
+      <div class="settings-grid">
+        <div>
+          <h3>Notifications</h3>
+          <p class="muted">Allow browser reminders for goals.</p>
+          <button id="request-notif">Request Notification Permission</button>
+
+          <h3 style="margin-top:20px">Theme</h3>
+          <p class="muted">Choose an accent color to match the aesthetic.</p>
+          <div class="palette">
+            <div class="swatch" data-color="#c8a97e" style="background:#c8a97e"></div>
+            <div class="swatch" data-color="#bfa072" style="background:#bfa072"></div>
+            <div class="swatch" data-color="#d2b48c" style="background:#d2b48c"></div>
+            <div class="swatch" data-color="#a78a6c" style="background:#a78a6c"></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <div>
+              <strong>Tip</strong>
+              <div class="small">Set notification times for specific goals to get gentle reminders.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+    <script src="/settings.js"></script>
+  </body>
+</html>
+

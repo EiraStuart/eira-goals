@@ -1,0 +1,10 @@
+{
+  "name": "eira-goals",
+  "version": "0.1.0",
+  "description": "Simple goals coach web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
